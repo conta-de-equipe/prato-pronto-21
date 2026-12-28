@@ -187,8 +187,8 @@ function track(name, data={}){
   loadPixel(); if(!window.fbq || !META_PIXEL_ID) return;
   const payload = {...attribution, ...data};
   const opts = {eventID: name+'-'+Date.now()+'-'+Math.random().toString(16).slice(2)};
-  if(STANDARD_EVENTS.has(name)) fbq('trackSingle', META_PIXEL_ID, name, payload, opts);
-  else fbq('trackSingleCustom', META_PIXEL_ID, name, payload, opts);
+  if(STANDARD_EVENTS.has(name)) fbq('track', name, payload, opts);
+  else fbq('trackCustom', name, payload, opts);
 }
 let pageViewSent=false;
 function trackPageView(){ countAggregate('PageView'); if(pageViewSent || consent!=='accepted') return; loadPixel(); if(window.fbq && META_PIXEL_ID){ pageViewSent=true; fbq('trackSingle', META_PIXEL_ID, 'PageView', {...attribution}, {eventID:'PageView-'+Date.now()+'-'+Math.random().toString(16).slice(2)}); } }
