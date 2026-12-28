@@ -177,7 +177,7 @@ let pixelReady = false;
 function loadPixel(){
   if(!META_PIXEL_ID || pixelReady) return; pixelReady = true;
   if(!window.fbq){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); }
-  fbq('consent','grant'); fbq('init', META_PIXEL_ID);
+  fbq('consent','grant'); var tc=new URLSearchParams(location.search).get('test_event_code');fbq('init',META_PIXEL_ID,{},{test_event_code:tc||undefined});
 }
 // Leitura agregada permitida sem consentimento: contador LOCAL de sessão (etapa+UTM), nada é transmitido.
 function countAggregate(name){ try{ const k='pp21_agg_v1'; const agg=JSON.parse(sessionStorage.getItem(k)||'{}'); const key=name+'|'+(attribution.utm_content||'sem_utm'); agg[key]=(agg[key]||0)+1; sessionStorage.setItem(k,JSON.stringify(agg)); window.__funnelAggregate=agg; }catch(e){} }
