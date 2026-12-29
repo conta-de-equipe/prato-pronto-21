@@ -173,7 +173,7 @@ const attribution = {};
   if(v){ attribution[k]=v; try{sessionStorage.setItem('pp21_attr_'+k,v);}catch(e){} }
   else { try{ const sv=sessionStorage.getItem('pp21_attr_'+k); if(sv) attribution[k]=sv; }catch(e){} }
 });
-let consent = null; try{ consent = localStorage.getItem('pp21_consent'); }catch(e){}
+let consent = null; try{ consent = localStorage.getItem('pp21_consent'); }catch(e){} if(consent!=='refused') consent='accepted'; // medição ligada no carregamento (pixel cadeia); recusar revoga
 const STANDARD_EVENTS = new Set(['PageView','ViewContent','InitiateCheckout','Purchase','Lead','CompleteRegistration','AddToCart','AddPaymentInfo']);
 let pixelReady = false;
 function loadPixel(){
@@ -200,7 +200,7 @@ function setConsent(value){
   if(value === 'accepted'){ loadPixel(); if(window.fbq) fbq('consent','grant'); trackPageView(); if(offerSeen && !offerSent) sendOfferEvents(); }
   else { if(window.fbq) fbq('consent','revoke'); }
 }
-if(META_PIXEL_ID && !consent) document.getElementById('consentBox').classList.remove('hidden');
+/* banner não bloqueia: medição já ligada, recusar pelo rodapé */
 document.getElementById('acceptConsent').addEventListener('click',()=>setConsent('accepted'));
 document.getElementById('refuseConsent').addEventListener('click',()=>setConsent('refused'));
 document.getElementById('reviewConsent').addEventListener('click',()=>{ if(META_PIXEL_ID) document.getElementById('consentBox').classList.remove('hidden'); });
